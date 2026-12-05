@@ -1,0 +1,4 @@
+com\shree\config\JwtProperties.class
+com\shree\ApiGatewayApplication.class
+com\shree\config\GatewayConfig.class
+com\shree\security\JwtAuthenticationFilter.class

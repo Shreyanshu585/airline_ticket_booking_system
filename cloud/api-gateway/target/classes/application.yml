@@ -1,0 +1,86 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+            - id: user-auth-service
+              uri: lb://user-service
+              predicates:
+                - Path=/auth/**
+
+            - id: user-api-service
+              uri: lb://user-service
+              predicates:
+                - Path=/api/users/**
+
+            - id: location-service
+              uri: lb://location-service
+              predicates:
+                - Path=/api/airports/**, /api/cities/**
+
+            - id: airline-core-service
+              uri: lb://airline-core-service
+              predicates:
+                - Path=/api/airlines/**, /api/aircraft/**
+
+            - id: flight-service
+              uri: lb://flight-service
+              predicates:
+                - Path=/api/flights/**
+
+            - id: seat-service
+              uri: lb://seat-service
+              predicates:
+                - Path=/api/seats/**
+
+            - id: fare-service
+              uri: lb://fare-service
+              predicates:
+                - Path=/api/fares/**
+
+            - id: booking-service
+              uri: lb://booking-service
+              predicates:
+                - Path=/api/bookings/**
+
+            - id: payment-service
+              uri: lb://payment-service
+              predicates:
+                - Path=/api/payments/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET:fkhfdmfadkakgaskusjskask8dhkauq63nbdfadi73efdkfmajadnadvjdmvdcadmcadjccjbmvkch}
+
+  public-paths:
+    - /auth/**
+    - /actuator/**
+
+  blocked-paths:
+    - /api/bookings/internal/**
+    - /api/payments/orders
+
+management:
+  endpoint:
+    gateway:
+      access: read-only
+
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

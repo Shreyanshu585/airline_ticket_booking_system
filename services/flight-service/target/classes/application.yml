@@ -1,0 +1,44 @@
+server:
+  port: 7004
+
+spring:
+  application:
+    name: flight-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/airline_flight_db
+    username: root
+    password: Shree1@
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+# Free-tier AviationStack config for the external-flight-data sync job.
+# Get a free key at https://aviationstack.com/signup/free - never hardcode
+# it in Java, always read it from here (or an env var override).
+external-api:
+  aviationstack:
+    base-url: http://api.aviationstack.com/v1
+    key: ${AVIATIONSTACK_API_KEY:6c902ad5a8abe72ced0f44caf244811b}
+
+# Automatic seat map + fare setup for every new flight (manual or AviationStack sync).
+# All values below are the defaults - delete or change any of them.
+auto-setup:
+  enabled: true                  # false = go back to setting up seats/fares by hand
+  default-economy-seats: 150     # used only if the aircraft has no seating info at all
+  base-charge: 1500              # INR, fixed part of the economy fare
+  rate-per-km: 3.5               # INR per km of route distance
+  minimum-fare: 1999             # economy fare never goes below this
+  fallback-economy-fare: 5000    # used when an airport has no coordinates
+  premium-economy-multiplier: 1.6
+  business-multiplier: 3.0
+  first-class-multiplier: 5.0

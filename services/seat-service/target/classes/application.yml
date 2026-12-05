@@ -1,0 +1,36 @@
+server:
+  port: 7005
+
+spring:
+  application:
+    name: seat-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/airline_seat_db
+    username: root
+    password: Shree1@
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+# Key shape: seat_lock:{flightId}:{seatNumber} -> lock owner token, with a
+# TTL so an abandoned checkout releases the seat automatically instead of
+# holding it hostage forever.
+skybook:
+  seat-lock:
+    ttl-seconds: ${SEAT_LOCK_TTL_SECONDS:600}
